@@ -1,0 +1,23 @@
+{
+  "name": "demomed-risk-scoring",
+  "version": "1.0.0",
+  "description": "Patient risk scoring against the DemoMed assessment API",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "submit": "tsx src/index.ts --submit",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}
