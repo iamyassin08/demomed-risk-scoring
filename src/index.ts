@@ -1,7 +1,7 @@
 /**
  * Usage:
- *   npm start           fetch all patients, score them, print and save the alert lists (no submission)
- *   npm run submit      same, then POST the alert lists (uses 1 of 3 attempts)
+ *   pnpm start          fetch all patients, score them, print and save the alert lists (no submission)
+ *   pnpm submit         same, then POST the alert lists (uses 1 of 3 attempts)
  *
  * Reads DEMOMED_API_KEY from the environment or from a local .env file.
  */
@@ -53,7 +53,7 @@ async function main() {
   console.log("\nSaved output/patients.json and output/alerts.json.");
 
   if (!shouldSubmit) {
-    console.log("Not submitted. Review the table above, then run `npm run submit` to submit.");
+    console.log("Not submitted. Review the table above, then run `pnpm submit` to submit.");
     return;
   }
 

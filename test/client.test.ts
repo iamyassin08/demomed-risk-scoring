@@ -149,3 +149,16 @@ describe("submit", () => {
     expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("options", () => {
+  it("falls back to the default base URL when baseUrl is undefined", async () => {
+    const calls: string[] = [];
+    const fetchImpl = (async (input: string | URL | Request) => {
+      calls.push(String(input));
+      return json(200, { data: [] });
+    }) as typeof fetch;
+    const c = new DemoMedClient({ apiKey: "test-key", baseUrl: undefined, fetchImpl, sleep: async () => {} });
+    await c.fetchAllPatients();
+    expect(calls[0]).toMatch(/^https:\/\/assessment\.ksensetech\.com\/api\/patients\?/);
+  });
+});
