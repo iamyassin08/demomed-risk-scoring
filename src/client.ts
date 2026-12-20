@@ -81,7 +81,9 @@ export class DemoMedClient {
       fetchImpl: globalThis.fetch.bind(globalThis),
       sleep: defaultSleep,
       log: () => {},
-      ...options,
+      // Drop undefined values so they don't override the defaults above.
+      ...(Object.fromEntries(Object.entries(options).filter(([, v]) => v !== undefined)) as ClientOptions),
+      apiKey: options.apiKey,
     };
   }
 

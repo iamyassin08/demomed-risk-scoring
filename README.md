@@ -12,24 +12,27 @@ I wrote it in TypeScript and used Vitest for the tests.
 
 ## How to run it
 
-You need Node 20 or newer.
+You need Node 20 or newer and [pnpm](https://pnpm.io).
 
 ```bash
-npm install
+pnpm install
 cp .env.example .env
 ```
 
 Then open `.env` and paste your API key after `DEMOMED_API_KEY=`. The `.env` file is in `.gitignore`, so the key never gets committed.
 
 ```bash
-npm test          # runs all the tests
-npm start         # gets the patients, scores them, prints the results (does NOT submit)
-npm run submit    # same thing, but also submits the results
+pnpm test         # runs all the tests
+pnpm dev          # opens a web dashboard of the scored patients (does NOT submit)
+pnpm start        # gets the patients, scores them, prints the results (does NOT submit)
+pnpm submit       # same thing, but also submits the results
 ```
+
+`pnpm dev` starts a React page at http://localhost:5173 with the alert counts, a filterable table of every patient and their scores, and invalid readings highlighted. The API key stays on the dev server; the page only gets the scored results.
 
 I split `start` and `submit` on purpose. You only get 3 submission attempts, so I wanted to be able to look at the results first before using one.
 
-`npm start` saves the raw patient data to `output/patients.json` and the three lists to `output/alerts.json`, so I can look at them afterwards.
+`pnpm start` saves the raw patient data to `output/patients.json` and the three lists to `output/alerts.json`, so I can look at them afterwards.
 
 ## How the code is organized
 
@@ -68,7 +71,7 @@ I split `start` and `submit` on purpose. You only get 3 submission attempts, so 
 
 **Running it against a fake server:** I made a small local server that acts like the real API but returns a 429, then a 503, then a broken response before giving real data. The program got past all of them and got every patient. I checked each patient's score by hand and they all matched.
 
-**Running it against the real API:** before submitting, I ran `npm start` and went through the table it prints. I checked that the number of patients matched the total and looked for any values the code wasn't handling.
+**Running it against the real API:** before submitting, I ran `pnpm start` and went through the table it prints. I checked that the number of patients matched the total and looked for any values the code wasn't handling.
 
 **What I'd test next if I had more time:**
 
